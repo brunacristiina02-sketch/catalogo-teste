@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Züb In Box · teste de publicação</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0C2140;--laranja:#DD6A31;--fundo:#F4F6F9;--linha:#E1E6ED}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Open Sans",system-ui,sans-serif;background:var(--fundo);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:20px 16px}
+header h1{margin:0;font-size:22px;font-weight:700}
+header p{margin:4px 0 0;opacity:.8;font-size:14px}
+main{max-width:960px;margin:0 auto;padding:20px 16px}
+.aviso{background:#fff;border:1px solid var(--linha);border-left:4px solid var(--laranja);padding:12px 14px;border-radius:8px;font-size:14px}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.status div{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:12px 14px}
+.status b{display:block;font-size:13px;font-weight:600;opacity:.7}
+.status span{font-size:18px;font-weight:700}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+.foto{aspect-ratio:1;display:grid;place-items:center;background:#e9edf3;color:var(--navy);font-weight:700;font-size:40px}
+.card h3{margin:10px 12px 2px;font-size:15px}
+.card p{margin:0 12px 12px;font-size:13px;opacity:.75}
+</style>
+</head>
+<body>
+<header>
+<h1>Züb In Box · teste de publicação</h1>
+<p>Página técnica de teste. Os produtos abaixo são fictícios.</p>
+</header>
+<main>
+<p class="aviso">Esta página existe só para testar a publicação automática. Não contém dados reais da Züb In Box.</p>
+<section class="status" aria-label="Situação da publicação">
+<div><b>Versão publicada</b><span id="versao">…</span></div>
+<div><b>Publicada em</b><span id="quando">…</span></div>
+<div><b>Origem</b><span id="origem">…</span></div>
+</section>
+<section class="grade" aria-label="Produtos fictícios">
+<article class="card"><div class="foto">A</div><h3>Produto exemplo A</h3><p>Cód. TESTE-01 · fictício</p></article>
+<article class="card"><div class="foto">B</div><h3>Produto exemplo B</h3><p>Cód. TESTE-02 · fictício</p></article>
+<article class="card"><div class="foto">C</div><h3>Produto exemplo C</h3><p>Cód. TESTE-03 · fictício</p></article>
+</section>
+<!-- ZUB-TESTE-OK -->
+</main>
+<script>
+{
+  const set=(id,t)=>{document.getElementById(id).textContent=t};
+  fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(s=>{
+    set('versao',String(s.versao));
+    set('quando',new Date(s.publicadoEm).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}));
+    set('origem',s.origem==='tarefa'?'Tarefa agendada':'Manual');
+  }).catch(()=>{set('versao','indisponível')});
+}
+</script>
+</body>
+</html>
